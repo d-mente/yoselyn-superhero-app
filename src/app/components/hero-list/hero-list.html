@@ -1,0 +1,15 @@
+<div class="hero-grid">
+  @for (hero of heroes; track hero.id) {
+    <button
+      type="button"
+      class="hero-card"
+      (click)="selectHero(hero)"
+    >
+      <div class="hero-card-image" [style.backgroundImage]="'url(' + hero.image + ')'"></div>
+      <div class="hero-card-content">
+        <h3>{{ hero.name }}</h3>
+        <p class="alter-ego">{{ hero.alterEgo }}</p>
+      </div>
+    </button>
+  }
+</div>

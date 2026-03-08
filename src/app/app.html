@@ -1,0 +1,17 @@
+<div class="app-container">
+  <header class="header">
+    <h1>{{ title() }}</h1>
+    <p class="subtitle">Selecciona un superhéroe para ver su información</p>
+  </header>
+
+  <main class="main">
+    <section class="list-section">
+      <app-hero-list (heroSelected)="onHeroSelected($event)" />
+    </section>
+    <section class="detail-section">
+      <app-hero-detail [hero]="selectedHero()" />
+    </section>
+  </main>
+</div>
+
+<router-outlet />

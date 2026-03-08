@@ -1,0 +1,33 @@
+@if (hero(); as h) {
+  <article class="hero-detail">
+    <div class="hero-detail-image" [style.backgroundImage]="'url(' + h.image + ')'"></div>
+    <div class="hero-detail-content">
+      <h1>{{ h.name }}</h1>
+      <p class="alter-ego">{{ h.alterEgo }}</p>
+      <p class="description">{{ h.description }}</p>
+
+      <section class="info-section">
+        <h4>Ciudad</h4>
+        <p>{{ h.city }}</p>
+      </section>
+
+      <section class="info-section">
+        <h4>Equipo</h4>
+        <p>{{ h.team }}</p>
+      </section>
+
+      <section class="info-section">
+        <h4>Poderes</h4>
+        <ul class="powers">
+          @for (power of h.powers; track power) {
+            <li>{{ power }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+  </article>
+} @else {
+  <div class="placeholder">
+    <p>Selecciona un superhéroe para ver su información</p>
+  </div>
+}
